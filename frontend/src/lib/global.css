@@ -1,0 +1,373 @@
+@font-face {
+	font-family: Culpa;
+	src: url(/fonts/Mea_Culpa/MeaCulpa-Regular.ttf);
+}
+
+@font-face {
+	font-family: Inter;
+	src: url(/fonts/Inter/Inter-VariableFont_opsz,wght.ttf);
+}
+
+@font-face {
+	font-family: InterItalic;
+	src: url(/fonts/Inter/Inter-Italic-VariableFont_opsz,wght.ttf);
+}
+
+@font-face {
+	font-family: Junicode;
+	src: url(/fonts/Junicode/JunicodeVF-Roman.ttf);
+}
+
+@font-face {
+	font-family: JunicodeItalic;
+	src: url(/fonts/Junicode/JunicodeVF-Italic.ttf);
+}
+
+@font-face {
+	font-family: JBM;
+	src: url(/fonts/JetBrains_Mono/JetBrainsMono-VariableFont_wght.ttf);
+}
+
+@font-face {
+	font-family: JBMItalic;
+	src: url(/fonts/JetBrains_Mono/JetBrainsMono-Italic-VariableFont_wght.ttf);
+}
+
+*{
+	font-family: Inter;
+	transition: background 3s, color 3s, stroke 3s;
+	scrollbar-width: none; 
+	-ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+i{
+	font-family: Culpa;
+}
+
+:root{
+	--black: rgb(51, 51, 51);
+	--white: rgb(232, 232, 232);
+	--white2: rgb(212,212,212);
+	--primary: rgb(206, 206, 206);
+	--secondary: rgb(67, 67, 67);
+}
+
+.mainContainer{
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100vh;
+	width: 500px;
+}
+
+.sidebar{
+	position: absolute;
+	top: 0;
+	left: 500px;
+	height: 100vh;
+	width: 600px;
+	background: var(--secondary);
+}
+
+span{
+	transition: background 3s, color 3s, box-shadow 0.2s;
+}
+
+span:focus{
+	outline: none;
+	box-shadow:  0 3px 0px 0px;
+}
+
+body, html{
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
+}
+
+html{
+	background: var(--black);
+	color: var(--white);
+}
+
+div.circle{
+	border-radius: 50%;
+	height: 400px;
+	width: 400px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+	margin: 50px;
+}
+
+div.circle svg{
+	position: absolute;
+}
+
+div.circle span{
+	z-index: 2;
+}
+
+div.circle svg circle.background{
+	transition: fill 3s, stroke 3s;
+	stroke: var(--secondary);
+	stroke-width: 8px;
+}
+
+div.circle svg circle.filler{
+	stroke: var(--primary);
+	stroke-width: 8px;
+	stroke-dasharray: calc(400px * pi);
+	transition: stroke-dashoffset 1s linear, stroke 3s;
+}
+
+span.time{
+	display: block;
+	font-size: 100px;
+	font-family: Inter;
+	transition: color 3s, opacity 0.3s;
+	cursor: pointer;
+}
+
+div.circle span.time:hover{
+	opacity: 0;
+}
+
+span.time:hover ~ .pause{
+	opacity: 1;
+}
+
+div.circle .pause{
+	z-index: 2;
+	opacity: 0;
+	pointer-events: none;
+	transition: color 3s, opacity 0.3s;
+}
+
+span.activity{
+	display: block;
+	font-size: 25px;
+}
+
+div.stats{
+	transition: color 3s, background 0.1s;
+	position: fixed;
+	bottom: 40px;
+	right: 40px;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 50px;
+	height: 50px;
+	border-radius: 10px;
+	color: var(--white);
+}
+
+div.wrapped{
+	position: fixed;
+	bottom: 40px;
+	left: 950px;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 50px;
+	height: 50px;
+	border-radius: 10px;
+	color: var(--white);
+	background: var(--black);
+}
+
+div.list{
+	padding: 0px 40px;
+	padding-top: 0px;
+}
+
+div.items{
+	overflow-y: scroll;
+	max-height: calc(100vh - 555px);
+}
+
+div.header{
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 15.5px;
+}
+
+div.header h1{
+	margin: 0;
+}
+
+input.newItem{
+	background: var(--secondary);
+	border: none;
+	color: unset;
+	padding: 10px 15px;
+	font-size: 16px;
+	border-radius: 15px;
+}
+
+input.newItem:focus{
+	border: none;
+	outline: none;
+}
+
+input.newItem::placeholder{
+	transition: color 3s;
+	color: var(--white2);
+}
+
+div.item{
+	margin-bottom: 8px;
+	font-size: 18px;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+}
+
+div.item .task{
+	font-weight: 700;
+}
+
+div.item .subject{
+	color: var(--white2);
+}
+
+div.item .duration{
+	color: var(--primary);
+}
+
+div.item a{
+	position: absolute;
+	transform: translateX(calc(-100%));
+	padding-right: 5px;
+	cursor: pointer;
+}
+
+div.item .trash{
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+div.item:hover .trash{
+	opacity: 1;
+}
+
+span.state{
+	color: var(--primary);
+	display: block;
+	font-weight: 700;
+	font-size: 20px;
+	transform: translateY(10px);
+}
+
+h1.badge-title{
+	margin: 0 62.5px;
+	margin-top: 62.5px;
+	margin-bottom: 5px;
+}
+
+div.badges{
+	display: flex;
+	flex:0;
+	justify-content: center;
+	flex-wrap: wrap;
+	padding: 10px;
+}
+
+div.badge{
+	aspect-ratio: 1/1;
+	width: 110px;
+	margin: 7.5px;
+	background: var(--black);
+	border-radius: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	text-align: center;
+	cursor: pointer;
+	transition: 0.5s;
+}
+
+div.badge .icon{
+	font-size: 45px;
+}
+
+div.badge.locked{
+	opacity: 0.5;
+}
+
+div.tooltip{
+	background: rgba(0, 0, 0, 1);
+	transition: 0s;
+	margin: 0;
+	padding: 15px;
+	width: 210px;
+	pointer-events: none;
+	position: fixed;
+	opacity: 0;
+}
+
+div.tooltip > span.title{
+	display: block;
+	font-weight: 700;
+	font-size: 20px;
+	font-family: JBM;
+}
+
+div.tooltip > span.description{
+	font-family: JBM;
+}
+
+div.badge:hover ~ div.tooltip{
+	opacity: 1;
+}
+
+div.notifications{
+	position: fixed;
+	top: 25px;
+	left: 125px;
+	width: 250px;
+	z-index: 3;
+	pointer-events: none;
+}
+
+span.notification{
+	text-align: center;
+	display: block;
+	background: var(--secondary);
+	padding: 15px;
+	border-radius: 10px;
+	box-shadow: 0 0 15px rgba(30,30,30,0.4);
+	animation: notification forwards 5s;
+	margin-bottom: 7.5px;
+}
+
+@keyframes notification{
+	0%{
+		opacity: 0;
+		transform: rotateX(40deg) translateY(-5px);
+	}
+
+	10%{
+		opacity: 1;
+		transform: rotateX(0deg);
+	}
+
+	90%{
+		opacity: 1;
+	}
+
+	100%{
+		opacity: 0;
+	}
+}

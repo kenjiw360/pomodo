@@ -1,0 +1,35 @@
+html{
+	background: none;
+}
+
+.centered{
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.green{
+		font-style: normal;
+		background: linear-gradient(135deg, #b1ff05 0%, #00ed64 94.83%);
+		background-clip: text;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+
+.purple{
+	font-style: normal;
+	background: linear-gradient(to right, lab(59.866 22.4834 -64.4485) 0%, lab(63.6946 47.6127 -59.2066) 100%);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+@keyframes fade-in{
+	from{
+		opacity: 0;
+	}
+	to{
+		opacity: 1;
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"appId": "shrek.swamp.pomodoro",
+	"productName": "Pomodoro",
+	"directories": {
+		"output": "dist"
+	},
+	"files": [
+		"src/electron.cjs",
+		"src/preload.js",
+		{
+			"from": "build",
+			"to": ""
+		}
+	]
+}
